@@ -23,7 +23,7 @@ print("Benign share in train:", round(y_train.mean(), 3))
 print("Benign share in test:", round(y_test.mean(), 3))
 
 
-print("Accuracy when prediciting the most common value:", round(majority_baseline(y_train, y_test),3))
+print("Accuracy when predicting the most common value:", round(majority_baseline(y_train, y_test),3))
 
 scaler = StandardScaler()
 X_train_scaled = scaler.fit_transform(X_train)
@@ -48,7 +48,7 @@ caught = total_cancers - missed_cancers
 print("Recall for cancer:", round(caught / total_cancers, 3))
 
 called_cancer = (predictions == 0).sum()
-print("Preccision for cancer:", round((called_cancer-false_alarms) / called_cancer, 3))
+print("Precision for cancer:", round(caught / called_cancer, 3))
 
 print("Area:", X_train_scaled[:, 3].min(), "to", X_train_scaled[:, 3].max())
 print("Smoothness:", X_train_scaled[:, 4].min(), "to", X_train_scaled[:, 4].max())
