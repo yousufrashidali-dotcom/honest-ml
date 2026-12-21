@@ -1,0 +1,40 @@
+from sklearn.datasets import load_breast_cancer
+from sklearn.model_selection import train_test_split, StratifiedKFold, cross_val_score
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import make_scorer, recall_score, precision_score
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+X, y = load_breast_cancer(return_X_y=True)
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, stratify=y, random_state=42 
+)
+
+# 5 folds, each keeping the same cancer/healthy ratio
+folds = StratifiedKFold(n_splits=5, shuffle=True, random_state=0)
+
+# recall for cancer (label 0), not for label 1
+cancer_recall = make_scorer(recall_score, pos_label=0)
+
+model = LogisticRegression(max_iter=5000)  # unscaled data needs more iterations to converge
+scores = cross_val_score(model, X_train, y_train, cv=folds, scoring=cancer_recall)
+
+print("Fold recalls:", scores.round(3))
+print("Mean:", scores.mean().round(3), " Std:", scores.std().round(3))
+
+
+# scaler + model as one object; the scaler is refit inside every fold
+scaled_model = make_pipeline(StandardScaler(), LogisticRegression(max_iter=5000))
+scaled_scores = cross_val_score(scaled_model, X_train, y_train, cv=folds, scoring=cancer_recall)
+
+print("Scaled fold recalls:", scaled_scores.round(3))
+print("Scaled mean:", scaled_scores.mean().round(3), " Std:", scaled_scores.std().round(3))
+print("Difference per fold (scaled - unscaled):", (scaled_scores - scores).round(3))
+
+cancer_precision = make_scorer(precision_score, pos_label=0)
+
+prec_unscaled = cross_val_score(model, X_train, y_train, cv=folds, scoring=cancer_precision)
+prec_scaled = cross_val_score(scaled_model, X_train, y_train, cv=folds, scoring=cancer_precision)
+
+print("Unscaled precision:", prec_unscaled.round(3), " mean:", prec_unscaled.mean().round(3))
+print("Scaled precision:  ", prec_scaled.round(3), " mean:", prec_scaled.mean().round(3))
