@@ -1,5 +1,5 @@
 import pytest
-from metrics import accuracy, majority_baseline
+from honest_ml.metrics import accuracy, majority_baseline
 
 
 def test_counts_matches():

@@ -6,7 +6,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.ensemble import GradientBoostingClassifier
 import numpy as np
-from metrics import bootstrap_ci, paired_bootstrap_diff, accuracy, majority_baseline
+from honest_ml.metrics import bootstrap_ci, paired_bootstrap_diff, accuracy, majority_baseline
 
 X, y = load_breast_cancer(return_X_y=True)
 X_train, X_test, y_train, y_test = train_test_split(
