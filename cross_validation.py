@@ -8,6 +8,7 @@ from sklearn.ensemble import GradientBoostingClassifier
 import numpy as np
 from honest_ml.metrics import bootstrap_ci, paired_bootstrap_diff, accuracy, majority_predict
 from honest_ml.data import load_split
+from honest_ml.models import make_scaled_lr, make_gb
 
 
 X_train, X_test, y_train, y_test = load_split()
@@ -26,7 +27,7 @@ print("Mean:", scores.mean().round(3), " Std:", scores.std().round(3))
 
 
 # scaler + model as one object; the scaler is refit inside every fold
-scaled_model = make_pipeline(StandardScaler(), LogisticRegression(max_iter=5000))
+scaled_model = make_scaled_lr()
 scaled_scores = cross_val_score(scaled_model, X_train, y_train, cv=folds, scoring=cancer_recall)
 print()
 
@@ -43,7 +44,7 @@ print()
 print("Unscaled precision:", prec_unscaled.round(3), " mean:", prec_unscaled.mean().round(3))
 print("Scaled precision:  ", prec_scaled.round(3), " mean:", prec_scaled.mean().round(3))
 
-gb = GradientBoostingClassifier(random_state = 42)
+gb =  make_gb()
 gb_scores_recall = cross_val_score(gb, X_train, y_train, cv=folds, scoring = cancer_recall)
 gb_scores_precision = cross_val_score(gb, X_train, y_train, cv=folds, scoring = cancer_precision)
 print()
