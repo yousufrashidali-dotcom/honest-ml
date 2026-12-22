@@ -1,6 +1,5 @@
 import numpy as np
 from sklearn.metrics import make_scorer, recall_score, precision_score
-from honest_ml.data import load_split
 from sklearn.model_selection import  StratifiedKFold, cross_val_score
 
 def cancer_cv_scores(model, X: np.ndarray, y: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
