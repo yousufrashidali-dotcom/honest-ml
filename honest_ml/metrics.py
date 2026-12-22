@@ -1,6 +1,6 @@
 import numpy as np
 
-def accuracy(y_true, y_pred):
+def accuracy(y_true: list[int] | np.ndarray, y_pred: list[int] | np.ndarray) -> float:
     if len(y_true) != len(y_pred):
         raise ValueError("Input list y_true has length {} while y_pred has length {}. Both lists must have the same length.".format(len(y_true), len(y_pred)))
     if len(y_pred) == 0 :
@@ -9,7 +9,7 @@ def accuracy(y_true, y_pred):
     
     return matches / len(y_pred)
 
-def majority_predict(y_train, n):
+def majority_predict(y_train: list[int] | np.ndarray, n: int) ->  np.ndarray:
     if len(y_train) == 0:
         raise ValueError("Training list must not be empty.")
     majority_label = np.bincount(y_train).argmax()
@@ -17,8 +17,7 @@ def majority_predict(y_train, n):
     
     return preds
 
-def majority_baseline(y_train, y_test):
-
+def majority_baseline(y_train: list[int] | np.ndarray, y_test: list[int] | np.ndarray) -> float:
 
     
     if len(y_test) == 0:
