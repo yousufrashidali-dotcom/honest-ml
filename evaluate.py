@@ -9,14 +9,14 @@ scaled_model = make_scaled_lr()
 scaled_model.fit(X_train, y_train)
 y_pred = scaled_model.predict(X_test)
 cancer_recall = lambda t, p: recall_score(t, p, pos_label=0)
-print("CI for scale LR: ", bootstrap_ci(y_test, y_pred, cancer_recall))
+print("Recall CI for scale LR: ", bootstrap_ci(y_test, y_pred, cancer_recall))
 
 print()
 
 gb = make_gb()
 gb.fit(X_train, y_train)
 gb_preds = gb.predict(X_test)
-print("CI for gb: ", bootstrap_ci(y_test, gb_preds, cancer_recall))
+print("Recall CI for gb: ", bootstrap_ci(y_test, gb_preds, cancer_recall))
 print("cancers missed by gb: ", ((y_test == 0) & (gb_preds != 0)).sum())
 
 print()
