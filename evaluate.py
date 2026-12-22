@@ -1,8 +1,7 @@
-
-from models import make_scaled_lr, make_gb
-from data import load_split
+from honest_ml.models import make_scaled_lr, make_gb
+from honest_ml.data import load_split
 from sklearn.metrics import recall_score, precision_score
-from metrics import accuracy, bootstrap_ci, paired_bootstrap_diff, majority_predict
+from honest_ml.metrics import accuracy, bootstrap_ci, paired_bootstrap_diff, majority_predict
 
 X_train, X_test, y_train, y_test = load_split()
 
