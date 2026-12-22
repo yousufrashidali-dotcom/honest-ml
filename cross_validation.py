@@ -7,11 +7,10 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.ensemble import GradientBoostingClassifier
 import numpy as np
 from honest_ml.metrics import bootstrap_ci, paired_bootstrap_diff, accuracy, majority_predict
+from honest_ml.data import load_split
 
-X, y = load_breast_cancer(return_X_y=True)
-X_train, X_test, y_train, y_test = train_test_split(
-    X, y, test_size=0.2, stratify=y, random_state=42 
-)
+
+X_train, X_test, y_train, y_test = load_split()
 
 # 5 folds, each keeping the same cancer/healthy ratio
 folds = StratifiedKFold(n_splits=5, shuffle=True, random_state=0)
