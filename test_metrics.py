@@ -1,5 +1,6 @@
 import pytest
-from honest_ml.metrics import accuracy, majority_baseline
+from honest_ml.metrics import accuracy, majority_baseline, bootstrap_ci, paired_bootstrap_diff
+import numpy as np
 
 
 def test_counts_matches():
@@ -19,7 +20,6 @@ def test_baseline_empty():
     with pytest.raises(ValueError, match= "Training"):
         majority_baseline([], [1, 0])
 
-    
 
 def test_baseline_duplicates():
     assert majority_baseline([1, 1, 0, 0], [0, 1, 1, 1]) == 0.25
@@ -51,3 +51,8 @@ def test_baseline_three_way_tie_smallest_label_wins():
 def test_baseline_tie_does_not_depend_on_order():
     y_test = [0, 0, 1]
     assert majority_baseline([2, 1, 0], y_test) == majority_baseline([0, 1, 2], y_test)
+    
+    
+    
+    
+    
