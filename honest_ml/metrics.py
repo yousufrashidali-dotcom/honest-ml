@@ -1,4 +1,3 @@
-from collections import Counter
 import numpy as np
 
 def accuracy(y_true, y_pred):
@@ -10,23 +9,27 @@ def accuracy(y_true, y_pred):
     
     return matches / len(y_pred)
 
-def majority_baseline(y_train, y_test):
-
+def majority_predict(y_train, n):
     if len(y_train) == 0:
         raise ValueError("Training list must not be empty.")
+    majority_label = np.bincount(y_train).argmax()
+    preds = np.full(n, majority_label)
+    
+    return preds
+
+def majority_baseline(y_train, y_test):
+
+
     
     if len(y_test) == 0:
         raise ValueError("Testing list must not be empty.")
 
-    common = Counter(y_train)
-
-    max_count = max(common.values())
-
-    label = min(k for k, v in common.items() if v == max_count)
-
-    y_preds = [label] * len(y_test)
+    y_preds = majority_predict(y_train, len(y_test))
 
     return accuracy(y_test, y_preds)
+
+
+
 
 def bootstrap_ci(y_true, y_pred, metric, n_boot=1000, seed=0):
     """95% bootstrap interval for metric(y_true, y_pred), resampling patients."""

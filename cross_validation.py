@@ -6,7 +6,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.ensemble import GradientBoostingClassifier
 import numpy as np
-from honest_ml.metrics import bootstrap_ci, paired_bootstrap_diff, accuracy, majority_baseline
+from honest_ml.metrics import bootstrap_ci, paired_bootstrap_diff, accuracy, majority_predict
 
 X, y = load_breast_cancer(return_X_y=True)
 X_train, X_test, y_train, y_test = train_test_split(
@@ -112,10 +112,8 @@ print("both:", (benign & lr_alarm & gb_alarm).sum())
 cancer_precision = lambda t, p: precision_score(t, p, pos_label=0)
 print("CI for Precision diiference: ", paired_bootstrap_diff(y_test, y_pred, gb_preds, cancer_precision))
 print()
-
-majority_label = np.bincount(y_train).argmax()         
-pred_base = np.full(len(y_test), majority_label)        
-
+      
+pred_base = majority_predict(y_train, len(y_test))
 
 models = {"baseline": pred_base, "scaled LR": y_pred, "GB": gb_preds}
 for name, preds in models.items():
