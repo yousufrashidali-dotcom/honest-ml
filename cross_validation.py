@@ -24,7 +24,7 @@ print()
 
 print("Scaled fold recalls:", scaled_scores.round(3))
 print("Scaled mean:", scaled_scores.mean().round(3), " Std:", scaled_scores.std().round(3))
-print("Scaled precision:  ", prec_scaled.round(3), " mean:", prec_scaled.mean().round(3))
+print("Scaled precision:  ", prec_scaled.round(3), " mean:", prec_scaled.mean().round(3), " Std:", prec_scaled.std().round(3))
 print()
 
 print("Difference per fold (scaled - unscaled):", (scaled_scores - scores).round(3))

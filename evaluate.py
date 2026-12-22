@@ -21,6 +21,10 @@ print("cancers missed by gb: ", ((y_test == 0) & (gb_preds != 0)).sum())
 
 print()
 
+pred_base = majority_predict(y_train, len(y_test))
+print("Recall CI for baseline model: ", bootstrap_ci(y_test, pred_base, cancer_recall))
+
+
 
 cancer = (y_test == 0)
 print("LR caught, GB missed:", (cancer & (y_pred == 0) & (gb_preds != 0)).sum())
@@ -40,7 +44,7 @@ cancer_precision = lambda t, p: precision_score(t, p, pos_label=0)
 print("CI for Precision diiference: ", paired_bootstrap_diff(y_test, y_pred, gb_preds, cancer_precision))
 print()
       
-pred_base = majority_predict(y_train, len(y_test))
+
 
 models = {"baseline": pred_base, "scaled LR": y_pred, "GB": gb_preds}
 for name, preds in models.items():
