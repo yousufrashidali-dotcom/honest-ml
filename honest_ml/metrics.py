@@ -1,4 +1,6 @@
 import numpy as np
+from collections.abc import Callable
+
 
 def accuracy(y_true: list[int] | np.ndarray, y_pred: list[int] | np.ndarray) -> float:
     if len(y_true) != len(y_pred):
@@ -30,7 +32,7 @@ def majority_baseline(y_train: list[int] | np.ndarray, y_test: list[int] | np.nd
 
 
 
-def bootstrap_ci(y_true, y_pred, metric, n_boot=1000, seed=0):
+def bootstrap_ci(y_true: np.ndarray, y_pred: np.ndarray, metric: Callable[[np.ndarray, np.ndarray], float], n_boot:int =1000, seed: int =0)-> tuple:
     """95% bootstrap interval for metric(y_true, y_pred), resampling patients."""
     rng = np.random.default_rng(seed)
     n = len(y_true)
@@ -43,7 +45,7 @@ def bootstrap_ci(y_true, y_pred, metric, n_boot=1000, seed=0):
     low, high = np.percentile(scores, [2.5, 97.5])
     return low, high
 
-def paired_bootstrap_diff(y_true, pred_a, pred_b, metric, n_boot=1000, seed=0):
+def paired_bootstrap_diff(y_true: np.ndarray, pred_a: np.ndarray, pred_b: np.ndarray, metric: Callable[[np.ndarray, np.ndarray], float], n_boot: int =1000, seed:int =0)-> tuple:
     rng = np.random.default_rng(seed)
     n = len(y_true)
     diffs = []
