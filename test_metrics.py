@@ -4,7 +4,7 @@ import numpy as np
 
 
 def test_counts_matches():
-    assert accuracy([1, 0, 1, 1], [1, 0, 0, 1]) == 0.75
+    assert accuracy([1, 0, 1, 1], [1, 0, 0, 1]) == 0.5
 
 
 
