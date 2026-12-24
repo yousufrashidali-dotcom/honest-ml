@@ -2,13 +2,15 @@ from honest_ml.models import make_scaled_lr, make_gb
 from honest_ml.data import load_split
 from sklearn.metrics import recall_score, precision_score
 from honest_ml.metrics import accuracy, bootstrap_ci, paired_bootstrap_diff, majority_predict
+import numpy as np
 
 X_train, X_test, y_train, y_test = load_split()
 
 scaled_model = make_scaled_lr()
 scaled_model.fit(X_train, y_train)
-y_pred = scaled_model.predict(X_test)
-cancer_recall = lambda t, p: recall_score(t, p, pos_label=0)
+y_pred = np.asarray(scaled_model.predict(X_test))
+def cancer_recall(t: np.ndarray, p: np.ndarray) -> float:
+    return float(recall_score(t, p, pos_label=0))
 print("Recall CI for scale LR: ", bootstrap_ci(y_test, y_pred, cancer_recall))
 
 print()
@@ -40,7 +42,8 @@ print("LR false alarms:", (benign & lr_alarm).sum())
 print("GB false alarms:", (benign & gb_alarm).sum())
 print("both:", (benign & lr_alarm & gb_alarm).sum())
 
-cancer_precision = lambda t, p: precision_score(t, p, pos_label=0)
+def cancer_precision(t: np.ndarray, p: np.ndarray) -> float:
+    return float(precision_score(t, p, pos_label=0))
 print("CI for Precision diiference: ", paired_bootstrap_diff(y_test, y_pred, gb_preds, cancer_precision))
 print()
       

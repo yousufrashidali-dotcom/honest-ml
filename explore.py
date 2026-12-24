@@ -3,10 +3,11 @@ from honest_ml.metrics import majority_baseline
 from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import StandardScaler
 from honest_ml.data import load_split
+import numpy as np
 
-data = load_breast_cancer()
-X = data.data
-y = data.target
+X, y = load_breast_cancer(return_X_y=True)
+X = np.asarray(X)
+y = np.asarray(y)
 
 print("X shape:", X.shape)
 print("y shape:", y.shape)
