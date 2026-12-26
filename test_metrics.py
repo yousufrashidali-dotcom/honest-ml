@@ -1,6 +1,7 @@
 import pytest
-from honest_ml.metrics import accuracy, majority_baseline, bootstrap_ci, paired_bootstrap_diff
-import numpy as np
+from honest_ml.metrics import accuracy, majority_baseline, cross_entropy
+from math import log
+
 
 
 def test_counts_matches():
@@ -53,6 +54,21 @@ def test_baseline_tie_does_not_depend_on_order():
     assert majority_baseline([2, 1, 0], y_test) == majority_baseline([0, 1, 2], y_test)
     
     
+def test_example():
+    assert 0.1 + 0.2 == pytest.approx(0.3)
     
     
+def test_entropy():
+    y_true = [0, 1, 1, 0]
+    y_prob = [0.2, 0.9, 0.6, 0.6]
+    
+    assert cross_entropy(y_true, y_prob) == pytest.approx(0.439, abs=1e-3)
+    
+    
+    
+def test_cross_entropy_clips():
+    y_true = [0, 1]
+    y_prob = [1.0, 0.0]
+    
+    assert cross_entropy(y_true, y_prob) == pytest.approx(-log(1e-15), abs=1e-3)
     

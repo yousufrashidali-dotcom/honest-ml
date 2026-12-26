@@ -1,6 +1,6 @@
 import numpy as np
 from collections.abc import Callable
-
+from math import log
 
 def accuracy(y_true: list[int] | np.ndarray, y_pred: list[int] | np.ndarray) -> float:
     if len(y_true) != len(y_pred):
@@ -56,3 +56,26 @@ def paired_bootstrap_diff(y_true: np.ndarray, pred_a: np.ndarray, pred_b: np.nda
     low, high = np.percentile(diffs, [2.5, 97.5])
     
     return low, high
+
+
+def cross_entropy(y_true: list[int]| np.ndarray, y_prob: list[float]| np.ndarray) -> float:
+    
+    eps = 1e-15
+    loss = 0
+    for a, b in zip(y_true, y_prob):
+        
+        if b<eps:
+            b = eps
+        
+        if b> (1-eps):
+            b = 1-eps
+        
+        
+        loss += a*log(b) + (1-a)*log(1-b)
+        
+    loss = -(loss/len(y_true))
+
+    return loss
+        
+        
+    
