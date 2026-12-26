@@ -48,7 +48,7 @@ print("CI for Precision diiference: ", paired_bootstrap_diff(y_test, y_pred, gb_
 print()
       
 
-
+print("CI for accuracy")
 models = {"baseline": pred_base, "scaled LR": y_pred, "GB": gb_preds}
 for name, preds in models.items():
     low, high = bootstrap_ci(y_test, preds, accuracy)
