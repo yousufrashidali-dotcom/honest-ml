@@ -54,8 +54,7 @@ def test_baseline_tie_does_not_depend_on_order():
     assert majority_baseline([2, 1, 0], y_test) == majority_baseline([0, 1, 2], y_test)
     
     
-def test_example():
-    assert 0.1 + 0.2 == pytest.approx(0.3)
+
     
     
 def test_entropy():
