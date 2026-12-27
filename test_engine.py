@@ -1,4 +1,4 @@
-from honest_ml.engine import Value
+from honest_ml.engine import Value, build_order
 
 def test_value():
     
@@ -86,4 +86,38 @@ def test_value_used_twice():
     p.grad = 1
     p._backward()
     assert b.grad == 6    
+    
+
+def test_order():
+    
+    a = Value(1)
+    b = Value(2)
+    c = Value(3)
+    
+    m = a*b
+    n = m*c
+    z = n+m
+    
+    order = build_order(z)
+    
+    assert order == [a, b, m, c, n, z]
+    
+def test_backward():
+    
+    a = Value(2)
+    b = Value(3)
+    c = Value(5)
+    
+    m = a*b
+    n = m*c
+    z = n+m
+    
+    z.backward()
+    
+    
+    assert m.grad == 6
+    assert a.grad == 18
+    assert b.grad == 12
+    assert c.grad == 6
+    
     

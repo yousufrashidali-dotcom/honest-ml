@@ -30,4 +30,28 @@ class Value:
         
         return result
     
+    def backward(self):
+        
+        self.grad = 1
+        order = build_order(self)
+        for x in reversed(order):
+            x._backward()
     
+    
+    
+
+
+def build_order(last):
+    order = []
+
+    def visit(v):
+        if v in order:
+            return
+        
+        for val in v.inputs:
+            visit(val)
+        
+        order.append(v)
+
+    visit(last)
+    return order
