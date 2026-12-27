@@ -1,4 +1,5 @@
 from honest_ml.engine import Value, build_order
+import pytest
 
 def test_value():
     
@@ -120,4 +121,74 @@ def test_backward():
     assert b.grad == 12
     assert c.grad == 6
     
+def test_backward_w_sub():
     
+    a =Value(10)
+    b = Value(4)
+    c = Value(3)
+    
+    d = a-b
+    p = d*c
+    
+    p.backward()
+    
+    assert d.grad == 3
+    assert c.grad == 6
+    assert a.grad == 3
+    assert b.grad == -3
+    
+
+def test_backward_w_pow():
+    
+    x = Value(2)
+    c = Value(5)
+    
+    y = x **3
+    p = y*c
+    
+    p.backward()
+    
+    assert y.grad ==5
+    assert c.grad == 8
+    assert x.grad == 60
+    
+def test_full_loss():
+    
+    t = Value(3)
+    w = Value(4)
+    b = Value(-1)
+    target = Value(4)
+    
+    m = t*w
+    z = m+b
+    r = z-target
+    loss = r**2
+    
+    loss.backward()
+    
+    assert loss.data == 49
+    assert w.grad == 42
+    assert b.grad == 14
+    
+def test_matches_nudging():
+
+    def f(w, b):
+        return (3*w + b - 4)**2 * w
+
+    h = 0.001
+    nudged_w = (f(2+h, 3) - f(2-h, 3)) / (2*h)
+    nudged_b = (f(2, 3+h) - f(2, 3-h)) / (2*h)
+
+    t = Value(3)
+    w = Value(2)
+    b = Value(3)
+    target = Value(4)
+
+    r = t*w + b - target
+    loss = r**2 * w
+
+    loss.backward()
+
+    assert loss.data == f(2, 3)
+    assert w.grad == pytest.approx(nudged_w, abs=1e-3)
+    assert b.grad == pytest.approx(nudged_b, abs=1e-3)

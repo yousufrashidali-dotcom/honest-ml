@@ -30,6 +30,31 @@ class Value:
         
         return result
     
+    def __sub__(self, other):
+        
+        result = Value(self.data - other.data, (self, other))
+        
+        def _backward():
+            self.grad +=  result.grad
+            other.grad +=  -result.grad
+        
+        result._backward = _backward
+        
+        return result
+    
+    def __pow__(self, n):
+        
+        result = Value(self.data ** n, (self,))
+        
+        def _backward():
+            self.grad +=  n*(self.data**(n-1)) * result.grad
+          
+        result._backward = _backward   
+        
+        return result
+            
+        
+          
     def backward(self):
         
         self.grad = 1
