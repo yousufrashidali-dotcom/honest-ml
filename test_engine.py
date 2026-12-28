@@ -1,5 +1,11 @@
 from honest_ml.engine import Value, build_order
 import pytest
+from math import exp, log, tanh
+
+def nudge(f, x):
+    
+    h = 0.001
+    return (f(x+h) - f(x-h))/(2*h)
 
 def test_value():
     
@@ -227,6 +233,71 @@ def test_sub_plain():
     
     assert p.data == 7
     assert w.grad == -4
+    
+    
+def test_exp_nudge():
+    
+    f = lambda x: 3 * exp(x) +1
+        
+    x = Value(2)
+    p = 3 * x.exp() +1
+    
+    p.backward()
+    
+    assert x.grad == pytest.approx(nudge(f, 2), abs = 1e-3)
+    
+
+def test_log():
+    
+    f = lambda x: 5* log(x) +1
+    
+    x = Value(2)
+    p =  5* x.log() + 1
+    
+    p.backward()
+    
+    assert p.data == pytest.approx(f(2), abs= 1e-3)
+    assert x.grad == pytest.approx(nudge(f, 2), abs= 1e-3)
+        
+    
+def test_div():
+    
+    f = lambda x: x/3 *5
+    g = lambda x: 6/x *5
+    
+    a = Value(6)
+    b = Value(3)
+    p = a/b *5
+    
+    p.backward()
+    
+    assert a.grad == pytest.approx(nudge(f,6), abs= 1e-3)
+    assert b.grad == pytest.approx(nudge(g,3), abs=1e-3)
+    
+    
+def test_rdiv():
+    
+    
+    f = lambda x: 6/x *5
+    
+    b = Value(3)
+    p = 6/b *5
+    
+    p.backward()
+    
+    assert b.grad == pytest.approx(nudge(f,3), abs=1e-3)
+    
+def test_tanh():
+    
+    f = lambda x: tanh(x) * 5
+    
+    x = Value(2)
+    p = x.tanh() * 5
+    
+    p.backward()
+    
+    assert x.grad == pytest.approx(nudge(f, 2), abs = 1e-3)
+    
     
     
     

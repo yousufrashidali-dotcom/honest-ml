@@ -1,3 +1,5 @@
+from math import exp, log, tanh
+
 class Value:
     
     def __init__(self, data, inputs = ()):
@@ -28,8 +30,6 @@ class Value:
             return self + other
         
     def __mul__(self, other):
-        
-
         
         if not isinstance(other, Value):
             other = Value(other)
@@ -82,6 +82,52 @@ class Value:
         result._backward = _backward   
         
         return result
+    
+    def exp(self):
+        
+        result = Value(exp(self.data), (self,))
+        
+        def _backward():
+            self.grad += result.data * result.grad
+            
+        result._backward = _backward
+        
+        return result
+    
+    def log(self):
+        
+        result = Value(log(self.data), (self,))
+        
+        def _backward():
+            self.grad += 1/self.data * result.grad
+            
+        result._backward = _backward
+        
+        return result
+    
+    def __truediv__(self, other):
+        
+        return self * other ** -1
+    
+    def __rtruediv__(self, other):
+        
+        if not isinstance(other, Value):
+            other = Value(other)
+            
+        return other * self**-1
+    
+    def tanh(self):
+        
+        result = Value(tanh(self.data), (self,))
+        
+        def _backward():
+            
+            self.grad += (1 - result.data**2) * result.grad
+            
+        result._backward = _backward
+        
+        return result
+            
             
         
           
