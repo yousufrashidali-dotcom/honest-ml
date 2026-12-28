@@ -192,3 +192,41 @@ def test_matches_nudging():
     assert loss.data == f(2, 3)
     assert w.grad == pytest.approx(nudged_w, abs=1e-3)
     assert b.grad == pytest.approx(nudged_b, abs=1e-3)
+    
+
+def test_add_plain_num():
+    
+    w = Value(3)
+    s = w + 0.5
+    p = s * Value(4)
+    
+    p.backward()
+    
+    assert p.data == 14
+    assert w.grad == 4
+    
+    
+def test_mul_plain_num():
+    
+    w = Value(3)
+    m = 2.5 * w
+    p = 4+m*2
+    
+    p.backward() 
+    
+    assert p.data == 19
+    assert w.grad == 5
+    
+def test_sub_plain():
+    
+    w = Value(2)
+    s = 10 - w * 2
+    p = 2*s - 5
+    
+    p.backward()
+    
+    assert p.data == 7
+    assert w.grad == -4
+    
+    
+    
