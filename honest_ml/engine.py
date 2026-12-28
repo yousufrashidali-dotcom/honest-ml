@@ -144,10 +144,13 @@ class Value:
 
 def build_order(last):
     order = []
+    seen = set()
 
     def visit(v):
-        if v in order:
+        if v in seen:
             return
+
+        seen.add(v)
         
         for val in v.inputs:
             visit(val)
