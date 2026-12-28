@@ -10,8 +10,6 @@ class Value:
         
     def __add__(self, other):
         
-        def __radd__(self, other):
-            return self + other
         
         if not isinstance(other, Value):
             other = Value(other)
