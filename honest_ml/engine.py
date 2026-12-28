@@ -159,3 +159,17 @@ def build_order(last):
 
     visit(last)
     return order
+
+def softmax_cross_entropy(scores, target):
+    
+    S = 0
+    
+    for i in scores:
+        S += i.exp()
+        
+    p = scores[target].exp()/S
+    loss = p.log() * -1
+    
+    return loss
+    
+    

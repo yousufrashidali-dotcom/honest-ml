@@ -1,4 +1,4 @@
-from honest_ml.engine import Value, build_order
+from honest_ml.engine import Value, build_order, softmax_cross_entropy
 import pytest
 from math import exp, log, tanh
 
@@ -299,5 +299,19 @@ def test_tanh():
     assert x.grad == pytest.approx(nudge(f, 2), abs = 1e-3)
     
     
+def test_softmax_entropy(): 
     
+    cat = Value(2)
+    dog = Value(1)
+    bird = Value(0)
+    
+    loss = softmax_cross_entropy([cat, dog, bird], 0)
+    loss.backward()
+    
+    assert loss.data == pytest.approx(0.408, abs = 1e-3)
+    assert cat.grad == pytest.approx(-0.335, abs = 1e-3)
+    assert dog.grad == pytest.approx(0.244, abs= 1e-3)
+    assert bird.grad == pytest.approx(0.0900, abs = 1e-3)
+    
+    assert softmax_cross_entropy([cat, dog, bird], 1).data == pytest.approx(1.408, abs=1e-3)
     
