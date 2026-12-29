@@ -3,8 +3,9 @@ import random
 
 class Neuron:
     
-    def __init__(self, n_inputs):
+    def __init__(self, n_inputs, use_tanh = True):
         
+        self.use_tanh = use_tanh
         self.w = []
         for i in range(n_inputs):
             self.w.append(Value(random.uniform(-1,1)))
@@ -16,7 +17,29 @@ class Neuron:
         for i, w in zip(x, self.w):
             total += i * w
             
-        return total.tanh()
+        if self.use_tanh:
+            return total.tanh()
+        
+        return total
         
         
-            
+
+class Layer:
+    
+    def __init__(self, n_inputs, n_neurons, use_tanh = True):
+        
+        self.use_tanh = use_tanh
+        self.neurons = []
+        
+        for i in range(n_neurons):
+            self.neurons.append(Neuron(n_inputs, use_tanh))
+        
+        
+    def __call__(self, x):
+        
+        results = []
+        
+        for n in self.neurons:
+            results.append(n(x))
+        
+        return results
