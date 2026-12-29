@@ -48,3 +48,10 @@ def predict(net, x):
 
 print([predict(net, x) for x in points])
     
+for learning_rate in [0.01, 0.5, 20]:
+    
+    random.seed(0)
+    print("Learning Rate: ", learning_rate)
+    net = MLP(2, 4, 2)
+    train(net, points, labels, learning_rate, 101)
+    print([predict(net, x) for x in points])
