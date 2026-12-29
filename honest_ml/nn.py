@@ -32,7 +32,7 @@ class Layer:
         self.neurons = []
         
         for i in range(n_neurons):
-            self.neurons.append(Neuron(n_inputs, use_tanh))
+            self.neurons.append(Neuron(n_inputs, self.use_tanh))
         
         
     def __call__(self, x):
@@ -43,3 +43,16 @@ class Layer:
             results.append(n(x))
         
         return results
+    
+    
+class MLP:
+    
+    def __init__(self, n_inputs, n_hidden, n_outputs):
+        
+        self.hidden = Layer(n_inputs, n_hidden, True)
+        self.output = Layer(n_hidden, n_outputs, False)
+        
+    def __call__(self, x):
+        
+        results = self.hidden(x)
+        return self.output(results)
