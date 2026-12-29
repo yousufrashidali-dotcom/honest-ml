@@ -21,6 +21,14 @@ class Neuron:
             return total.tanh()
         
         return total
+    
+    def parameters(self):
+        
+        p = []
+        for x in [self.w, [self.b]]:
+            p += x
+            
+        return p
         
         
 
@@ -44,6 +52,14 @@ class Layer:
         
         return results
     
+    def parameters(self):
+        
+        lp = []
+        for n in self.neurons:
+            lp += n.parameters()
+            
+        return lp
+        
     
 class MLP:
     
@@ -56,3 +72,11 @@ class MLP:
         
         results = self.hidden(x)
         return self.output(results)
+    
+    def parameters(self):
+        
+        mlp = []
+        mlp += self.hidden.parameters()
+        mlp += self.output.parameters()
+        
+        return mlp
