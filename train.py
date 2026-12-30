@@ -21,7 +21,7 @@ def train(net, points, labels, learning_rate, steps, show = True):
         
         loss= average_loss(net, points, labels)
         
-        if step%10 and show == 0:
+        if step%10 == 0 and show :
             print(step, "Average Loss: ", loss.data)
             
         for p in net.parameters():
