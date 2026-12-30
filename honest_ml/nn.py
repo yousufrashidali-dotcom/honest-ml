@@ -3,12 +3,13 @@ import random
 
 class Neuron:
     
-    def __init__(self, n_inputs, use_tanh = True):
+    def __init__(self, n_inputs, use_tanh = True, scale =1):
         
         self.use_tanh = use_tanh
+        self.scale = scale
         self.w = []
         for i in range(n_inputs):
-            self.w.append(Value(random.uniform(-1,1)))
+            self.w.append(Value(random.uniform(-self.scale,self.scale)))
         self.b = Value(0)
         
     def __call__(self, x):
@@ -34,13 +35,14 @@ class Neuron:
 
 class Layer:
     
-    def __init__(self, n_inputs, n_neurons, use_tanh = True):
+    def __init__(self, n_inputs, n_neurons, use_tanh = True, scale =1):
         
+        self.scale = scale
         self.use_tanh = use_tanh
         self.neurons = []
         
         for i in range(n_neurons):
-            self.neurons.append(Neuron(n_inputs, self.use_tanh))
+            self.neurons.append(Neuron(n_inputs, self.use_tanh, self.scale))
         
         
     def __call__(self, x):
@@ -63,10 +65,11 @@ class Layer:
     
 class MLP:
     
-    def __init__(self, n_inputs, n_hidden, n_outputs):
+    def __init__(self, n_inputs, n_hidden, n_outputs, scale =1):
         
-        self.hidden = Layer(n_inputs, n_hidden, True)
-        self.output = Layer(n_hidden, n_outputs, False)
+        self.scale = scale
+        self.hidden = Layer(n_inputs, n_hidden, True, self.scale)
+        self.output = Layer(n_hidden, n_outputs, False, self.scale)
         
     def __call__(self, x):
         
