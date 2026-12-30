@@ -41,7 +41,17 @@ def test_mlp_gradients():
         p.data = old
         assert p.grad == pytest.approx((loss1-loss2)/(2*h), abs = 1e-3)
         
+        
+def test_scale():
+    random.seed(0)
+    small = MLP(2, 4, 2, 1)
+    random.seed(0)
+    big = MLP(2, 4, 2, 20)
     
+        
+    for p1, p2 in zip(small.parameters(), big.parameters()):
+        assert p1.data*20 == pytest.approx(p2.data, abs = 1e-3)
+        
     
     
     
