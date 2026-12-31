@@ -319,14 +319,14 @@ def test_softmax_entropy():
 def test_long_chain():
     
     x = Value(1)
-    total = x
+    total = 2*x
     for i in range(2000):
         total = total + 1
     
     total.backward()
     
-    assert total.data == 2001
-    assert x.grad == 1
+    assert total.data == 2002
+    assert x.grad == 2
     
 
 
