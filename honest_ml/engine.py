@@ -144,19 +144,28 @@ def build_order(last):
     order = []
     seen = set()
 
-    def visit(v):
-        if v in seen:
-            return
-
+    stack = [(last, False)]
+    while stack: 
+        
+        
+        v, ready = stack.pop()
+        
+        if ready:
+            order.append(v)
+            
+        if(v in seen):
+            continue
+        
+            
         seen.add(v)
+        stack.append((v, True))
+        for i in reversed(v.inputs):
+            stack.append((i, False))
         
-        for val in v.inputs:
-            visit(val)
         
-        order.append(v)
-
-    visit(last)
+        
     return order
+
 
 def softmax_cross_entropy(scores, target):
     
@@ -169,5 +178,10 @@ def softmax_cross_entropy(scores, target):
     loss = p.log() * -1
     
     return loss
+
+
+    
+
+        
     
     

@@ -315,3 +315,19 @@ def test_softmax_entropy():
     
     assert softmax_cross_entropy([cat, dog, bird], 1).data == pytest.approx(1.408, abs=1e-3)
     
+    
+def test_long_chain():
+    
+    x = Value(1)
+    total = x
+    for i in range(2000):
+        total = total + 1
+    
+    total.backward()
+    
+    assert total.data == 2001
+    assert x.grad == 1
+    
+
+
+        
