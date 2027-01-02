@@ -36,14 +36,19 @@ print(xb.shape, yb.shape, scores.shape, loss.item() )
 
 device = torch.device("mps" if torch.backends.mps.is_available() else "cpu")
 
-net = PictureNet().to(device)
+
+net = net.to(device)
 xb = xb.to(device)
 yb = yb.to(device)
-
 print(xb.device)
+
+
+scores = net(xb)
+loss = loss_fn(scores, yb)
 print(loss.item())
 
-optimizer = torch.optim.SGD(net.parameters(), lr = 0.5)
+
+optimizer = torch.optim.SGD(net.parameters(), lr=0.01)
 optimizer.zero_grad()
 loss.backward()
 optimizer.step()
